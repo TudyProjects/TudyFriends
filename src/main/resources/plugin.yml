@@ -4,7 +4,7 @@ main: com.tudysmp.tudyfriends.TudyFriendsPlugin
 api-version: '26.4.1'
 description: TudySMP için modern GUI tabanlı arkadaşlık ve istatistik eklentisi.
 authors:
-  - TudySMP
+  - tudy314
 commands:
   friend:
     description: Arkadaşlar menüsünü açar veya arkadaşlık işlemlerini yönetir.
