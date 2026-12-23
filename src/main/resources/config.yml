@@ -1,0 +1,154 @@
+# TudyFriends Yapılandırması (MiniMessage formatı desteklenir)
+
+# Oyuncu verilerinin tutulduğu depolama. Desteklenen: sqlite (ileride: mysql)
+storage:
+  type: sqlite
+  file: "data/tudyfriends.db"
+
+limits:
+  max-friends: 50
+
+requests:
+  timeout-seconds: 60
+
+notifications:
+  join-notify: true
+  quit-notify: true
+
+worlds:
+  world: "Dünya"
+  world_nether: "Nether"
+  world_the_end: "End"
+
+gui:
+  friends:
+    title: "<dark_gray>ARKADAŞLAR (<aqua><current></aqua><dark_gray>/</dark_gray><aqua><max></aqua>)"
+    filler-material: "GRAY_STAINED_GLASS_PANE"
+    empty-material: "BARRIER"
+    empty-name: "<red>Henüz Arkadaşın Yok</red>"
+    empty-lore:
+      - "<gray>Arkadaş eklemek için:</gray>"
+      - "<aqua>/arkadas ekle <oyuncu></aqua>"
+    prev-page-material: "ARROW"
+    prev-page-name: "<aqua>← Önceki Sayfa</aqua>"
+    next-page-material: "ARROW"
+    next-page-name: "<aqua>Sonraki Sayfa →</aqua>"
+    requests-material: "BELL"
+    requests-name: "<aqua>Gelen İstekler</aqua> <gray>(<aqua><count></aqua>)</gray>"
+    requests-lore:
+      - "<gray>Bekleyen arkadaşlık isteklerini</gray>"
+      - "<gray>görüntülemek için tıkla.</gray>"
+    head-name-online: "<green>● <white><friend></white>"
+    head-name-offline: "<red>● <gray><friend></gray>"
+    head-lore-online:
+      - "<gray>Durum: <green>Çevrimiçi</green></gray>"
+      - "<gray>Dünya: <white><world></white></gray>"
+      - ""
+      - "<aqua>▸ Sol Tık: <white>İstatistikler</white></aqua>"
+      - "<red>▸ Sağ Tık: <white>Arkadaşlıktan Çıkar</white></red>"
+    head-lore-offline:
+      - "<gray>Durum: <red>Çevrimdışı</red></gray>"
+      - "<gray>Son Görülme: <white><last_seen></white></gray>"
+      - ""
+      - "<aqua>▸ Sol Tık: <white>İstatistikler</white></aqua>"
+      - "<red>▸ Sağ Tık: <white>Arkadaşlıktan Çıkar</white></red>"
+
+  requests:
+    title: "<dark_gray>GELEN İSTEKLER (<aqua><count></aqua>)"
+    filler-material: "GRAY_STAINED_GLASS_PANE"
+    empty-material: "BARRIER"
+    empty-name: "<gray>Bekleyen istek yok</gray>"
+    empty-lore:
+      - "<gray>Şu anda bekleyen arkadaşlık</gray>"
+      - "<gray>isteğin bulunmuyor.</gray>"
+    request-name: "<aqua><sender></aqua>"
+    request-lore:
+      - "<gray>Sana arkadaşlık isteği gönderdi.</gray>"
+      - ""
+      - "<green>▸ Sol Tık: <white>Kabul Et</white></green>"
+      - "<red>▸ Sağ Tık: <white>Reddet</white></red>"
+    back-material: "ARROW"
+    back-name: "<aqua>← Geri Dön</aqua>"
+
+  stats:
+    title: "<dark_gray>İSTATİSTİKLER · <aqua><friend></aqua>"
+    filler-material: "GRAY_STAINED_GLASS_PANE"
+    playtime-material: "CLOCK"
+    playtime-name: "<aqua>Toplam Oynama Süresi</aqua>"
+    playtime-lore:
+      - "<gray>Süre: <white><playtime></white></gray>"
+    kills-material: "IRON_SWORD"
+    kills-name: "<red>Öldürme İstatistikleri</red>"
+    kills-lore:
+      - "<gray>Öldürülen Oyuncu: <white><player_kills></white></gray>"
+      - "<gray>Öldürülen Yaratık: <white><mob_kills></white></gray>"
+    deaths-material: "SKELETON_SKULL"
+    deaths-name: "<aqua>Ölüm Sayısı</aqua>"
+    deaths-lore:
+      - "<gray>Toplam Ölüm: <white><deaths></white></gray>"
+    blocks-material: "DIAMOND_PICKAXE"
+    blocks-name: "<aqua>Kırılan Bloklar</aqua>"
+    blocks-lore:
+      - "<gray>Toplam Kırılan: <white><blocks_mined></white></gray>"
+    activity-material: "COMPASS"
+    activity-name: "<green>Sunucu Aktivitesi</green>"
+    activity-lore:
+      - "<gray>İlk Giriş: <white><first_played></white></gray>"
+      - "<gray>Son Görülme: <white><last_seen></white></gray>"
+    back-material: "ARROW"
+    back-name: "<aqua>← Geri Dön</aqua>"
+
+  confirm-remove:
+    title: "<gray>ARKADAŞ SİLİNSİN Mİ? · <white><friend></white>"
+    filler-material: "GRAY_STAINED_GLASS_PANE"
+    cancel-material: "RED_CONCRETE"
+    cancel-name: "<red>İPTAL</red>"
+    cancel-lore:
+      - "<gray>İşlemi iptal et ve</gray>"
+      - "<gray>arkadaşlar menüsüne dön.</gray>"
+    confirm-material: "LIME_CONCRETE"
+    confirm-name: "<green>ONAYLA</green>"
+    confirm-lore:
+      - "<gray><white><friend></white> arkadaşlıktan</gray>"
+      - "<gray>karşılıklı olarak çıkarılsın.</gray>"
+
+sounds:
+  enabled: true
+  gui-open:
+    sound: "BLOCK_CHEST_OPEN"
+    volume: 0.6
+    pitch: 1.2
+  gui-click:
+    sound: "UI_BUTTON_CLICK"
+    volume: 0.7
+    pitch: 1.1
+  request-sent:
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    volume: 0.8
+    pitch: 1.2
+  request-received:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 0.8
+    pitch: 1.5
+  friend-added:
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.7
+    pitch: 1.3
+  friend-removed:
+    sound: "BLOCK_ANVIL_BREAK"
+    volume: 0.5
+    pitch: 1.0
+  friend-join:
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    volume: 0.6
+    pitch: 1.3
+  error:
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 0.8
+    pitch: 1.0
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudyFriends"

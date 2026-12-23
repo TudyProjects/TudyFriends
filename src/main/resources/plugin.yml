@@ -1,0 +1,19 @@
+name: TudyFriends
+version: '${version}'
+main: com.tudysmp.tudyfriends.TudyFriendsPlugin
+api-version: '26.4.1'
+description: TudySMP için modern GUI tabanlı arkadaşlık ve istatistik eklentisi.
+authors:
+  - TudySMP
+commands:
+  friend:
+    description: Arkadaşlar menüsünü açar veya arkadaşlık işlemlerini yönetir.
+    aliases: [friends, arkadas, arkadaslar]
+    usage: /friend [add|accept|deny|del] [oyuncu]
+  tudyfriends:
+    description: TudyFriends yönetim komutu.
+    usage: /tudyfriends reload
+permissions:
+  tudyfriends.admin:
+    description: TudyFriends yönetim ve reload yetkisi.
+    default: op

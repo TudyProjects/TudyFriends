@@ -1,0 +1,120 @@
+# TudyFriends Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  usage:
+    type: CHAT
+    text: "<gray>Kullanım: <white>/arkadas [ekle|kabul|reddet|sil] <oyuncu></white></gray>"
+
+  player-not-found:
+    type: CHAT
+    text: "<white><target></white> <gray>adlı oyuncu şu anda çevrimiçi değil veya bulunamadı.</gray>"
+
+  cannot-add-self:
+    type: ACTIONBAR
+    text: "<gray>Kendine arkadaşlık isteği gönderemezsin.</gray>"
+
+  already-friends:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>zaten arkadaş listende.</gray>"
+
+  not-friends:
+    type: CHAT
+    text: "<white><target></white> <gray>arkadaş listende değil.</gray>"
+
+  friend-limit-reached:
+    type: ACTIONBAR
+    text: "<gray>Maksimum arkadaş limitine ulaştın. (<white><max></white>)</gray>"
+
+  target-limit-reached:
+    type: CHAT
+    text: "<white><target></white> <gray>maksimum arkadaş limitine ulaşmış.</gray>"
+
+  request-already-sent:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>oyuncusuna zaten bekleyen bir isteğin var.</gray>"
+
+  target-requests-disabled:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>arkadaşlık isteklerini kapatmış.</gray>"
+
+  requests-enabled:
+    type: ACTIONBAR
+    text: "<gray>Arkadaşlık isteklerini alma <aqua>açıldı</aqua>.</gray>"
+
+  requests-disabled:
+    type: ACTIONBAR
+    text: "<gray>Arkadaşlık isteklerini alma <white>kapatıldı</white>.</gray>"
+
+  request-sent:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>oyuncusuna arkadaşlık isteği gönderildi.</gray>"
+
+  request-received:
+    type: CHAT
+    text: "<white><sender></white> <gray>sana arkadaşlık isteği gönderdi.</gray>"
+
+  request-buttons-accept:
+    type: CHAT
+    text: "<green>[Kabul Et]</green>"
+
+  request-buttons-deny:
+    type: CHAT
+    text: "<red>[Reddet]</red>"
+
+  request-expired-sender:
+    type: CHAT
+    text: "<white><target></white> <gray>oyuncusuna gönderdiğin arkadaşlık isteği zaman aşımına uğradı.</gray>"
+
+  request-expired-target:
+    type: CHAT
+    text: "<white><sender></white> <gray>oyuncusunun arkadaşlık isteği zaman aşımına uğradı.</gray>"
+
+  no-pending-request:
+    type: CHAT
+    text: "<white><target></white> <gray>oyuncusundan bekleyen bir arkadaşlık isteğin yok.</gray>"
+
+  friend-accepted-self:
+    type: TITLE
+    text: "<aqua>Arkadaş eklendi</aqua>"
+    subtitle: "<white><target></white> <gray>artık arkadaşın.</gray>"
+
+  friend-accepted-other:
+    type: ACTIONBAR
+    text: "<white><player></white> <gray>arkadaşlık isteğini kabul etti.</gray>"
+
+  friend-denied-self:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>oyuncusunun isteği reddedildi.</gray>"
+
+  friend-denied-other:
+    type: CHAT
+    text: "<white><player></white> <gray>arkadaşlık isteğini reddetti.</gray>"
+
+  friend-removed-self:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>arkadaşlıktan çıkarıldı.</gray>"
+
+  friend-removed-other:
+    type: CHAT
+    text: "<white><player></white> <gray>seni arkadaşlıktan çıkardı.</gray>"
+
+  friend-joined:
+    type: ACTIONBAR
+    text: "<white><friend></white> <gray>sunucuya giriş yaptı.</gray>"
+
+  friend-quit:
+    type: ACTIONBAR
+    text: "<white><friend></white> <gray>sunucudan ayrıldı.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyFriends yapılandırması ve mesajları yenilendi.</gray>"
