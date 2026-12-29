@@ -90,12 +90,13 @@ jobs:
 
           resolved_id = None
 
-          # 1. Try direct lookup by configured modrinthProjectId
-          if proj_id:
-              code, txt = api_req("GET", f"/v2/project/{proj_id}")
-              if code == 200:
-                  resolved_id = json.loads(txt)["id"]
-                  print(f"Found existing Modrinth project via ID/slug '{proj_id}': {resolved_id}")
+          # 1. Try direct lookup by configured modrinthProjectId or slug
+          for candidate in [proj_id, slug]:
+              if candidate and not resolved_id:
+                  code, txt = api_req("GET", f"/v2/project/{candidate}")
+                  if code == 200:
+                      resolved_id = json.loads(txt)["id"]
+                      print(f"Found existing Modrinth project via ID/slug '{candidate}': {resolved_id}")
 
           # 2. If not found, search authenticated user's projects by slug or title
           if not resolved_id:
