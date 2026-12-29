@@ -1,4 +1,6 @@
 # TudyFriends Yapılandırması (MiniMessage formatı desteklenir)
+# Language: en (English) | tr (Türkçe)
+locale: en
 
 # Oyuncu verilerinin tutulduğu depolama. Desteklenen: sqlite (ileride: mysql)
 storage:

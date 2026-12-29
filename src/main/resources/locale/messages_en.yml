@@ -1,0 +1,120 @@
+# TudyFriends Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+  usage:
+    type: CHAT
+    text: "<gray>Usage: <white>/friend [add|accept|deny|del] <player></white></gray>"
+
+  player-not-found:
+    type: CHAT
+    text: "<white><target></white> <gray>is not online or was not found.</gray>"
+
+  cannot-add-self:
+    type: ACTIONBAR
+    text: "<gray>You cannot add yourself as a friend.</gray>"
+
+  already-friends:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>is already in your friend list.</gray>"
+
+  not-friends:
+    type: CHAT
+    text: "<white><target></white> <gray>is not in your friend list.</gray>"
+
+  friend-limit-reached:
+    type: ACTIONBAR
+    text: "<gray>You reached the maximum friend limit (<white><max></white>).</gray>"
+
+  target-limit-reached:
+    type: CHAT
+    text: "<white><target></white> <gray>has reached the maximum friend limit.</gray>"
+
+  request-already-sent:
+    type: ACTIONBAR
+    text: "<gray>You already sent a friend request to <white><target></white>.</gray>"
+
+  target-requests-disabled:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>has friend requests disabled.</gray>"
+
+  requests-enabled:
+    type: ACTIONBAR
+    text: "<gray>Friend requests <aqua>enabled</aqua>.</gray>"
+
+  requests-disabled:
+    type: ACTIONBAR
+    text: "<gray>Friend requests <white>disabled</white>.</gray>"
+
+  request-sent:
+    type: ACTIONBAR
+    text: "<gray>Friend request sent to <white><target></white>.</gray>"
+
+  request-received:
+    type: CHAT
+    text: "<white><sender></white> <gray>sent you a friend request.</gray>"
+
+  request-buttons-accept:
+    type: CHAT
+    text: "<green>[Accept]</green>"
+
+  request-buttons-deny:
+    type: CHAT
+    text: "<red>[Deny]</red>"
+
+  request-expired-sender:
+    type: CHAT
+    text: "<gray>Your friend request to <white><target></white> expired.</gray>"
+
+  request-expired-target:
+    type: CHAT
+    text: "<gray>The friend request from <white><sender></white> expired.</gray>"
+
+  no-pending-request:
+    type: CHAT
+    text: "<gray>You have no pending friend request from <white><target></white>.</gray>"
+
+  friend-accepted-self:
+    type: TITLE
+    text: "<aqua>Friend added</aqua>"
+    subtitle: "<white><target></white> <gray>is now your friend.</gray>"
+
+  friend-accepted-other:
+    type: ACTIONBAR
+    text: "<white><player></white> <gray>accepted your friend request.</gray>"
+
+  friend-denied-self:
+    type: ACTIONBAR
+    text: "<gray>Denied friend request from <white><target></white>.</gray>"
+
+  friend-denied-other:
+    type: CHAT
+    text: "<white><player></white> <gray>denied your friend request.</gray>"
+
+  friend-removed-self:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>removed from friends.</gray>"
+
+  friend-removed-other:
+    type: CHAT
+    text: "<white><player></white> <gray>removed you from friends.</gray>"
+
+  friend-joined:
+    type: ACTIONBAR
+    text: "<white><friend></white> <gray>joined the server.</gray>"
+
+  friend-quit:
+    type: ACTIONBAR
+    text: "<white><friend></white> <gray>left the server.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyFriends configuration and messages reloaded.</gray>"

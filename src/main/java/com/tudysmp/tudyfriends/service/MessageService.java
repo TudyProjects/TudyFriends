@@ -19,25 +19,36 @@ public final class MessageService {
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
     private final JavaPlugin plugin;
-    private final Path messagesPath;
     private YamlConfiguration messagesConfig;
 
     public MessageService(JavaPlugin plugin) {
         this.plugin = plugin;
-        this.messagesPath = plugin.getDataPath().resolve("messages.yml");
         reload();
     }
 
     public void reload() {
-        if (!Files.isRegularFile(messagesPath)) {
-            plugin.saveResource("messages.yml", false);
+        ensureLocaleFile("en");
+        ensureLocaleFile("tr");
+
+        String locale = plugin.getConfig().getString("locale", "en").trim().toLowerCase(Locale.ROOT);
+        Path target = plugin.getDataPath().resolve("locale").resolve("messages_" + locale + ".yml");
+        if (!Files.isRegularFile(target)) {
+            target = plugin.getDataPath().resolve("locale").resolve("messages_en.yml");
         }
-        this.messagesConfig = YamlConfiguration.loadConfiguration(messagesPath.toFile());
+        this.messagesConfig = YamlConfiguration.loadConfiguration(target.toFile());
     }
 
-    public String getRawText(String key, String fallback) {
-        String val = messagesConfig.getString("messages." + key + ".text", fallback);
-        return val != null ? val : fallback;
+    private void ensureLocaleFile(String code) {
+        String resource = "locale/messages_" + code + ".yml";
+        Path path = plugin.getDataPath().resolve("locale").resolve("messages_" + code + ".yml");
+        if (!Files.isRegularFile(path)) {
+            try {
+                if (plugin.getResource(resource) != null) {
+                    plugin.saveResource(resource, false);
+                }
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
     }
 
     public void send(CommandSender sender, String key, TagResolver... resolvers) {
@@ -66,7 +77,7 @@ public final class MessageService {
                 long fadeInMs = messagesConfig.getLong(base + ".fade-in-ms", 200L);
                 long stayMs = messagesConfig.getLong(base + ".stay-ms", 1800L);
                 long fadeOutMs = messagesConfig.getLong(base + ".fade-out-ms", 300L);
-                Title title = Title.title(
+                player.showTitle(Title.title(
                         mainText,
                         subtitle,
                         Title.Times.times(
@@ -74,11 +85,15 @@ public final class MessageService {
                                 Duration.ofMillis(stayMs),
                                 Duration.ofMillis(fadeOutMs)
                         )
-                );
-                player.showTitle(title);
+                ));
             }
             default -> player.sendMessage(mainText);
         }
+    }
+
+    public String getRawText(String key, String fallback) {
+        String val = messagesConfig.getString("messages." + key + ".text");
+        return (val != null && !val.isBlank()) ? val : fallback;
     }
 
     public Component parse(String raw, TagResolver... resolvers) {
